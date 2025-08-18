@@ -1,2 +1,2 @@
-# calculator-server
-ITCS525 Calculator
+# ITCS525 calculator-server
+MacOS style Calculator app using FastAPI
