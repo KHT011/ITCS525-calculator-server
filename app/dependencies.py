@@ -1,4 +1,5 @@
 import re
+from collections import deque
 
 _percent_pair = re.compile(r"""
     (?P<a>\d+(?:\.\d+)?)
@@ -6,6 +7,7 @@ _percent_pair = re.compile(r"""
     (?P<b>\d+(?:\.\d+)?)%
 """, re.VERBOSE)
 _number_percent = re.compile(r"(?P<n>\d+(?:\.\d+)?)%")
+
 
 def expand_percent(expr: str) -> str:
     """Handle A op B% and standalone N% patterns."""
@@ -27,3 +29,10 @@ def expand_percent(expr: str) -> str:
     # Replace B%
     s = _number_percent.sub(lambda m: f"({m.group('n')}/100)", s)
     return s
+
+
+# Dependency for history
+HISTORY_MAX = 1000
+history = deque(maxlen=HISTORY_MAX)
+def get_history():
+    return history

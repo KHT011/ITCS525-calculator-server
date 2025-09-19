@@ -1,5 +1,5 @@
 import pytest
-from calculator import expand_percent  # import your function
+from .dependencies import expand_percent  # import your function
 
 def test_add_percent():
     """Test addition where B% means 'B percent of A'."""

@@ -1,5 +1,8 @@
 from fastapi.testclient import TestClient
-from main import app, history,HISTORY_MAX # or whatever your app module is
+from .main import app # or whatever your app module is
+from app.dependencies import history
+
+HISTORY_MAX = 1000
 
 client = TestClient(app)
 
